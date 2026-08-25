@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Sayt muallifi -->
+<meta name="author" content="Akobir">
+<meta name="description" content="O❤️ uchun tayyorlangan kichik sevgi maktubi">
+
+<title>O❤️ uchun</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:wght@400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 20%, #fff7f3 0%, #f9e3e0 45%, #e8c3c1 100%);
+    color: #4d3030;
+    font-family: "Playfair Display", serif;
+}
+
+/* Yengil yurakchalar */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    opacity: .55;
+    animation: rise linear forwards;
+    z-index: 1;
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: .6;
+    }
+    to {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* Barcha ekranlar */
+.screen {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Birinchi sahifa */
+.intro {
+    animation: appear 1.5s ease;
+}
+
+.small {
+    font-family: "Parisienne", cursive;
+    font-size: 34px;
+    color: #8d5757;
+    margin-bottom: 15px;
+}
+
+.title {
+    font-family: "Parisienne", cursive;
+    font-size: 75px;
+    font-weight: normal;
+    color: #713f42;
+    margin: 0 0 35px;
+}
+
+button {
+    border: 1px solid rgba(100,60,60,.25);
+    background: rgba(255,255,255,.65);
+    color: #633d3d;
+    padding: 14px 30px;
+    border-radius: 40px;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(100,50,50,.12);
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(100,50,50,.18);
+}
+
+/* Yurak sahifasi */
+.big-heart {
+    font-size: 100px;
+    animation: beat 1.2s infinite;
+}
+
+.love-text {
+    font-family: "Parisienne", cursive;
+    font-size: 58px;
+    color: #713f42;
+    margin-top: 10px;
+}
+
+@keyframes beat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* Xat */
+.letter {
+    width: min(700px, 92vw);
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 45px 40px;
+    background:
+        linear-gradient(rgba(255,250,242,.96), rgba(255,247,237,.96));
+    border-radius: 4px;
+    box-shadow:
+        0 15px 45px rgba(70,40,40,.15),
+        inset 0 0 35px rgba(180,120,100,.08);
+    text-align: left;
+    position: relative;
+    animation: letterOpen 1.2s ease;
+}
+
+/* Qog'ozning yuqori qismi */
+.letter::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 25px;
+    color: #a66b6b;
+}
+
+.letter::after {
+    content: "";
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: 30px;
+    border-top: 1px solid rgba(120,70,70,.15);
+}
+
+.letter p {
+    margin-top: 15px;
+    font-size: 19px;
+    line-height: 2;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    font-family: "Parisienne", cursive;
+    font-size: 38px;
+    color: #7c4848;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotate(-1deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fade {
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Telefon uchun */
+@media (max-width: 600px) {
+
+    .title {
+        font-size: 58px;
+    }
+
+    .small {
+        font-size: 29px;
+    }
+
+    .love-text {
+        font-size: 43px;
+    }
+
+    .big-heart {
+        font-size: 80px;
+    }
+
+    .letter {
+        padding: 40px 25px;
+    }
+
+    .letter p {
+        font-size: 17px;
+        line-height: 1.9;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Yurakchalar -->
+<div id="hearts"></div>
+
+<!-- 1-SAHIFA -->
+<section class="screen" id="page1">
+    <div class="intro">
+        <div class="small">kichkina bir narsa...</div>
+
+        <h1 class="title">O❤️ uchun</h1>
+
+        <button onclick="openLove()">
+            Ochish ♡
+        </button>
+    </div>
+</section>
+
+
+<!-- 2-SAHIFA -->
+<section class="screen hidden" id="page2">
+
+    <div class="big-heart">❤️</div>
+
+    <div class="love-text">
+        I love you O❤️
+    </div>
+
+</section>
+
+
+<!-- 3-SAHIFA -->
+<section class="screen hidden" id="page3">
+
+    <div class="big-heart" style="font-size:75px;">
+        ♡
+    </div>
+
+    <button onclick="showLetter()">
+        Bosing ♡
+    </button>
+
+</section>
+
+
+<!-- 4-SAHIFA — XAT -->
+<section class="screen hidden" id="page4">
+
+    <div class="letter">
+
+        <p>
+        Sizni har safar rasmizzi koʻrsam yuragm qanaqadr boshqacha hsiyot paydo boladi tg kanalga yengi rasmlarizzi tawasez oddiy br rasmde koriniwi mumkun lek man uchun u butun kunimmi ciroyli qvoradi szni faqat tgga rasm tawasez eslamiman szni har soniya har minut har soat har kun esliman daje tuwlarimdayam balki wu gaplani oqib rozili bersez szni eng baxtliladan btasi qlaman
+        </p>
+
+        <div class="signature">
+            O❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* Yurakchalar */
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["♡", "♥", "❤", "❣"];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (14 + Math.random() * 18) + "px";
+
+    heart.style.animationDuration =
+        (7 + Math.random() * 6) + "s";
+
+    document.getElementById("hearts")
+        .appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 13000);
+}
+
+setInterval(createHeart, 450);
+
+
+/* O❤️ uchun bosilganda */
+function openLove() {
+
+    document.getElementById("page1")
+        .classList.add("hidden");
+
+    document.getElementById("page2")
+        .classList.remove("hidden");
+
+    /*
+       4 soniyadan keyin keyingi qism
+    */
+    setTimeout(() => {
+
+        document.getElementById("page2")
+            .classList.add("hidden");
+
+        document.getElementById("page3")
+            .classList.remove("hidden");
+
+    }, 4500);
+}
+
+
+/* Bosing bosilganda */
+function showLetter() {
+
+    document.getElementById("page3")
+        .classList.add("hidden");
+
+    document.getElementById("page4")
+        .classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
